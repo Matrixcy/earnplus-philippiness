@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10251d">
+<title>EarnPlus Philippines — Learning Demo</title>
+<style>
+:root{--bg:#0c1712;--panel:#14251d;--panel2:#1a3025;--text:#eff8f1;--muted:#a9bdb0;--green:#7ee0a1;--line:#294536;--gold:#f4d27a}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#0c1712,#13251c 60%,#0b1711);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:1050px;margin:auto;padding:24px 18px 56px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0 28px}.brand{font-size:1.2rem;font-weight:800;letter-spacing:.3px}.brand span{color:var(--green)}.pill{border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--green);font-size:.8rem}
+.hero{padding:34px 0 28px;display:grid;grid-template-columns:1.4fr .8fr;gap:22px;align-items:center}.eyebrow{color:var(--green);font-size:.76rem;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.05;margin:12px 0}p{color:var(--muted);margin:8px 0}.hero-card,.card,.notice{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px}.hero-card strong{display:block;font-size:2.5rem;color:var(--gold);margin:6px 0}.btn{background:var(--green);color:#10251a;border:0;border-radius:12px;padding:12px 16px;font-weight:800;cursor:pointer}.btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.section{margin-top:28px}.section h2{font-size:1.5rem;margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card h3{margin:0 0 8px}.reward{color:var(--gold);font-weight:800}.notice{border-color:#6a5b2d;background:#292719;margin-top:20px}.notice b{color:var(--gold)}.footer{border-top:1px solid var(--line);margin-top:34px;padding-top:20px;color:var(--muted);font-size:.85rem}
+@media(max-width:720px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="top"><div class="brand">EarnPlus <span>Philippines</span></div><span class="pill">EDUCATIONAL DEMO · NO REAL PAYMENTS</span></header>
+<section class="hero">
+ <div><div class="eyebrow">Learn • Practice • Explore</div><h1>A simple demo for learning how rewards platforms work.</h1><p>This static sample website demonstrates a dashboard, sample activities, and fictional points. It does not offer real earnings, investments, or cash withdrawals.</p></div>
+ <aside class="hero-card"><div class="eyebrow">Demo points</div><strong id="points">1,000 pts</strong><p>Fictional points stored only in this browser session.</p><button class="btn" id="reset">Reset demo</button></aside>
+</section>
+<section class="section"><h2>Sample learning activities</h2><div class="grid">
+ <article class="card"><h3>Financial literacy</h3><p>Read a short lesson about budgeting and saving.</p><div class="reward">+100 demo points</div><button class="btn secondary claim" data-points="100">Try activity</button></article>
+ <article class="card"><h3>Online safety</h3><p>Learn how to protect passwords and recognize suspicious links.</p><div class="reward">+150 demo points</div><button class="btn secondary claim" data-points="150">Try activity</button></article>
+ <article class="card"><h3>Digital skills</h3><p>Explore basic website and technology concepts.</p><div class="reward">+75 demo points</div><button class="btn secondary claim" data-points="75">Try activity</button></article>
+</div></section>
+<section class="section"><h2>How this demo works</h2><div class="grid">
+ <article class="card"><h3>1. Explore</h3><p>Choose a sample learning activity.</p></article>
+ <article class="card"><h3>2. Practice</h3><p>Try the button to see fictional points update.</p></article>
+ <article class="card"><h3>3. Learn</h3><p>Refresh or reset to start again. No account is created.</p></article>
+</div></section>
+<div class="notice"><b>Important safety notice</b><p>This is an educational front-end only. Points have no cash value. There are no deposits, paid memberships, withdrawals, GCash/Maya collection forms, payment processing, or guaranteed income. Do not enter passwords, OTPs, payment details, or personal financial information.</p></div>
+<footer class="footer">© <span id="year"></span> EarnPlus Philippines — Educational demonstration only.</footer>
+</main>
+<script>
+(()=>{let points=1000;const out=document.getElementById('points');function render(){out.textContent=points.toLocaleString()+' pts'}document.querySelectorAll('.claim').forEach(btn=>btn.addEventListener('click',()=>{points+=Number(btn.dataset.points);render();btn.textContent='Completed';btn.disabled=true}));document.getElementById('reset').addEventListener('click',()=>{points=1000;document.querySelectorAll('.claim').forEach(b=>{b.disabled=false;b.textContent='Try activity'});render()});document.getElementById('year').textContent=new Date().getFullYear();render()})();
+</script>
+</body></html>
